@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph P1["1. Praktika (Expert Knowledge Engine)"]
+        Prof["Профиль эксперта (6 блоков)"]
+        Skills["Мастерская скиллов (11 полей)"]
+        PMCP["Praktika-MCP (8 read-only tools)"]
+        Prof --> Skills
+    end
+
+    subgraph P2["2. Legal Monitor"]
+        Feed["Адаптеры открытых НПА / local_import"]
+        Ed["Редакции и diff (document_versions)"]
+        Cal["Юридический календарь (.ics)"]
+        Bud["BudgetController (fail-closed)"]
+        Feed --> Ed
+        Feed --> Cal
+    end
+
+    subgraph P3["3. Legal Workspace"]
+        Word["MS Word (LegalConsultant.dotm)"]
+        Bridge["Серпіліс + word_bridge"]
+        GW["LegalKnowledgeGateway"]
+        Ver["Legal Verifier (оффлайн-ядро)"]
+        AI["OutboundPrivacyGuard + AppContainer MCP"]
+        Word --> Bridge
+        Bridge --> GW
+        Bridge --> Ver
+        Bridge --> AI
+    end
+
+    PMCP --> GW
+    Ed -.->|Контракт| GW

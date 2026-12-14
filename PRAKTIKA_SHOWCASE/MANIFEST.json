@@ -1,0 +1,62 @@
+[
+  {
+    "path": "ARCHITECTURE.mmd",
+    "size": 1196,
+    "sha256": "0626ec5e7b715357523268a92698f05fb2f06adbc61d12d16ab5ffd75e62ddcd"
+  },
+  {
+    "path": "COOPERATION_MODELS.md",
+    "size": 1530,
+    "sha256": "85188e1b3b20cef63ff7bb802294047dd7a8847f294993b7e29baee07a172dbe"
+  },
+  {
+    "path": "DEMO_SCENARIO.md",
+    "size": 2089,
+    "sha256": "600faa2d20acf4c88b90085289af47038df57638936813a1624a80a620f14e7f"
+  },
+  {
+    "path": "LIMITATIONS.md",
+    "size": 2902,
+    "sha256": "b4e1ca9920ae9d52753669ba28dece6025ba7c0a21625bceec2da3b7ca3d4c46"
+  },
+  {
+    "path": "PRODUCT_PASSPORT.md",
+    "size": 2334,
+    "sha256": "cde2f6a71b3a86f57106922b0d75bf2c95cd1ca5911c736ce967897ab74cea8d"
+  },
+  {
+    "path": "README_EN.md",
+    "size": 2817,
+    "sha256": "b48477a1300433eefd12511c909c18426a83c1e29eb0cad53f656102a162c48e"
+  },
+  {
+    "path": "README_RU.md",
+    "size": 4765,
+    "sha256": "ef195635bdab65b1ecf288fd6caf09aa746550aed963e674acec36060e089550"
+  },
+  {
+    "path": "screenshots/01_main_workspace.png",
+    "size": 107239,
+    "sha256": "74e9b15735469452ba61e2e89d473d572e065ee0af94b4dd985f326bbf11a9ae"
+  },
+  {
+    "path": "screenshots/02_profile_6_blocks.png",
+    "size": 207196,
+    "sha256": "28681c23c67c9ebffe502c530cdc881a3d3a8d6110ade099c7a975d8dde1a45a"
+  },
+  {
+    "path": "screenshots/03_skills_workshop.png",
+    "size": 241650,
+    "sha256": "951c0e8294c225305c336f2dc3d2b2c27fb913e1d44b039cca4fbd7d28c04126"
+  },
+  {
+    "path": "screenshots/04_skills_revisions_diff.png",
+    "size": 296935,
+    "sha256": "e2a041557b3dfe9c726d73328e7b961bf03308c74bd16d91119b4d02c8ec5717"
+  },
+  {
+    "path": "screenshots/05_posts_showcase.png",
+    "size": 177065,
+    "sha256": "32f906bd4f59973fbb3ee64b11c1c78415dda99f1e25da3ea480d4b919dee7b5"
+  }
+]

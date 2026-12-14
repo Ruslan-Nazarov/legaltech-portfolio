@@ -1,0 +1,21 @@
+flowchart LR
+    Synth["Синтетические документы (25 шт.)"] --> San["Sanitizer\n(маскировка ПДн и реквизитов)"]
+    San --> Rel["active-corpus.json\n(privacy-demo-20261214-v1)"]
+
+    Rel --> FTS["SQLite FTS5 +\nsnowballstemmer('russian')"]
+    Rel --> Vec["semantic.sqlite3\n(демо-векторы / E5)"]
+    FTS --> Search["Гибридный поиск (fail-closed)"]
+    Vec --> Search
+
+    Expert["Эксперт (демо-профиль)"] --> Q["Анкета (6 блоков)"]
+    Expert -->|Правки ответов| Diff["difflib.ndiff +\nconfirm_edit_rule"]
+    Q --> Prof["profile.sqlite3\n(подтверждённые позиции + scope)"]
+    Diff --> Prof
+
+    Prof --> Workshop["Мастерская скиллов (11 полей)"]
+    Search --> Workshop
+    Workshop --> Rev["Ревизии и сравнение\n(compare_revisions)"]
+    Workshop --> Trial["Изолированный полигон\n(DemoMockModel в демо)"]
+    Workshop --> Export["Экспорт ZIP:\nSKILL.md / SYSTEM_PROMPT.md / PLAYBOOK.md"]
+
+    Rel --> MCP["Praktika-MCP (8 read-only tools)\n-> Внешний ИИ / MCP-клиент"]

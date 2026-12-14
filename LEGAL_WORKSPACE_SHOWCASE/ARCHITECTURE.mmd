@@ -1,0 +1,12 @@
+flowchart TB
+    Word["Microsoft Word\n(LegalConsultant.dotm / 10 VBA-модулей)"] -->|HTTP + X-Serpilis-Token\n127.0.0.1| Bridge["word_bridge.py\n+ Серпіліс Desktop (C#)"]
+
+    Bridge --> Verifier["Legal Verifier (оффлайн-экстрактор)\n+ подключаемый внешний провайдер НПА"]
+    Bridge --> Calc["legal_calculators (Decimal)"]
+    Bridge --> Clip["legal_clipboard (фильтр секретов)"]
+    Bridge --> GW["LegalKnowledgeGateway\n(Praktika + Findings + FileArchiveIndex)"]
+    Bridge --> AI["legal_ai (OutboundPrivacyGuard)\n+ deep_legal_search"]
+    Bridge --> Ext["Браузерные расширения\n(createSearchCore + IndexedDB + Prompt Bridge)"]
+
+    GW --> MCP["AppContainer Read-Only MCP\n(SerpilisMcpRo / Job Object)"]
+    Ext -.->|Заменяемый внешний адаптер| Partner["Открытые / партнёрские базы НПА\n(pravo.gov.ru / adilet.zan.kz / API партнёра)"]

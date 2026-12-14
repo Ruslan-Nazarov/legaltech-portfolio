@@ -1,0 +1,12 @@
+flowchart LR
+    Src["Адаптеры источников\n(pravo_gov / vsrf / minstroy / RSS / local_import)"] --> Col["DocumentCollector\n+ Dedup"]
+    Col --> DB["SQLite + FTS5\n(data/monitor.sqlite3)"]
+    Col --> Ver["document_versions\n(редакции + compare_editions)"]
+    Col --> Cal["legal_calendar\n(извлечение дат + экспорт .ics)"]
+
+    DB --> UI["FastAPI Web UI (8785)\nЛента / Библиотека / Календарь / Источники"]
+    Ver --> UI
+    Cal --> UI
+
+    DB --> AI["AI Analyzer\n+ BudgetController (fail-closed)"]
+    DB -.->|Контракт| MCP["Praktika-MCP / Legal Workspace"]
