@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments / local env
+.venv/
+venv/
+.env
+*.env
+
+# Local SQLite databases & backups
+data/*.sqlite3
+data/*.sqlite3-shm
+data/*.sqlite3-wal
+backups/
+
+# Secrets / credentials
+*.key
+*.pem
+*secret*
+config.local.*
+
+# Logs & temporary files
+*.log
+tmp/
+.DS_Store
+Thumbs.db

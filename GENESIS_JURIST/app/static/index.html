@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генезис юриста — Архитектура формирования, развития и воспроизводства профессионального мышления</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=6" />
+</head>
+<body>
+<div class="app-shell" id="appShell">
+
+  <!-- TOPBAR -->
+  <header class="topbar" data-tour="topbar">
+    <div class="topbar-left">
+      <button class="btn btn-ghost btn-icon" id="btnToggleSidebar" title="Свернуть или развернуть навигацию" aria-label="Навигация">≡</button>
+      <div class="brand" id="btnBrandHome" title="На главный экран демонстрации">
+        <span class="brand-mark"></span>
+        <span>Генезис юриста</span>
+        <span class="brand-ver hidden" id="profileVersionBadge">v1.0</span>
+      </div>
+      <div class="context-crumb" id="contextCrumb">Текущее дело: <strong>DEMO-101</strong></div>
+    </div>
+
+    <div class="topbar-center">
+      <button class="search-trigger" id="btnOpenCmd" data-tour="cmd-palette">
+        <span>Поиск по делам, нормам и инструментам…</span>
+        <span class="kbd">Ctrl+K</span>
+      </button>
+      <div class="pinned-tools" data-tour="pinned-tools">
+        <button class="btn btn-xs" data-quick-tool="calc">Калькулятор</button>
+        <button class="btn btn-xs" data-quick-tool="parser">Разбор</button>
+        <button class="btn btn-xs" data-quick-tool="factcheck">Проверка фактов</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-sm btn-ghost" id="btnDemoHome" title="Открыть главный экран демонстрации">Главная</button>
+      <button class="btn btn-sm btn-accent-outline" id="btnStartTour" data-tour="tour-btn">Экскурсия</button>
+      <button class="btn btn-sm btn-ghost" id="btnArchMap" title="Интерактивная архитектурная схема системы">Архитектура</button>
+      <button class="btn btn-sm btn-ghost" id="btnNotifications" title="Позиции, требующие внимания">Внимание <span class="mono" id="notifCount">(3)</span></button>
+      <button class="btn btn-sm btn-ghost" id="btnSettings" title="Настройки рабочей среды и диагностики">Настройки</button>
+      <button class="btn btn-sm btn-ghost" id="btnToggleContext" title="Свернуть или развернуть боковую панель контекста">Контекст ◫</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY -->
+  <div class="workspace-body">
+
+    <!-- LEFT TEXT-BASED NAVIGATION -->
+    <nav class="sidebar" id="sidebar" data-tour="sidebar" aria-label="Основная навигация">
+      <div class="nav-group">
+        <div class="nav-group-label">Рабочий кабинет</div>
+        <button class="nav-item active" data-screen="consultations"><span>Консультации</span><span class="nav-meta" id="navConsultCount">—</span></button>
+        <button class="nav-item" data-screen="parser"><span>Разбор ситуации</span><span class="nav-meta">10 ур.</span></button>
+        <button class="nav-item" data-screen="legalbase"><span>Правовая база</span></button>
+        <button class="nav-item" data-screen="tools"><span>Калькуляторы</span></button>
+        <button class="nav-item" data-screen="graphs"><span>Правовые графы</span><span class="nav-meta">5</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Знания и практика</div>
+        <button class="nav-item" data-screen="news"><span>Новости</span><span class="nav-meta">4</span></button>
+        <button class="nav-item" data-screen="factcheck"><span>Фактчекинг</span></button>
+        <button class="nav-item" data-screen="monitoring"><span>Мониторинг норм</span><span class="nav-dot" title="Есть позиции для пересмотра"></span></button>
+        <button class="nav-item" data-screen="materials"><span>Материалы</span></button>
+        <button class="nav-item" data-screen="discussions"><span>Интервью и обсуждения</span></button>
+        <button class="nav-item" data-screen="skills"><span>Инструкции и промпты</span><span class="nav-meta" id="navSkillVer"></span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Развитие опыта</div>
+        <button class="nav-item" data-screen="collector"><span>Собиратель</span><span class="nav-dot" title="Есть вопросы юристу"></span></button>
+        <button class="nav-item" data-screen="platform"><span>Внешняя передача</span></button>
+        <button class="nav-item" data-screen="architecture"><span>Архитектура системы</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <div style="margin-bottom:4px;">Правовая область: <strong>ЖКХ и ГК РФ</strong></div>
+        <div style="margin-bottom:6px;">Профиль эксперта:
+          <select class="select" id="sidebarProfileSelect" style="margin-top:3px;padding:3px 6px;font-size:11.5px;"></select>
+        </div>
+        <span class="sim-pill warn">Синтетические данные</span>
+      </div>
+    </nav>
+
+    <!-- CENTRAL WORKING AREA -->
+    <div class="resizer" id="resizerSidebar" title="Изменить ширину панели навигации"></div>
+    <main class="main-area" id="mainArea"></main>
+    <div class="resizer" id="resizerContext" title="Изменить ширину панели контекста"></div>
+
+    <!-- RIGHT COLLAPSIBLE CONTEXT PANEL -->
+    <aside class="context-panel" id="contextPanel" data-tour="context-panel">
+      <div class="context-header">
+        <span>Контекст дела</span>
+        <button class="btn btn-xs btn-ghost" id="btnCloseContext" aria-label="Закрыть панель контекста">×</button>
+      </div>
+      <div class="context-tabs" id="contextTabs">
+        <button class="context-tab active" data-ctx-tab="norm">Нормы и практика</button>
+        <button class="context-tab" data-ctx-tab="skills">Инструкции и позиции</button>
+        <button class="context-tab" data-ctx-tab="collector">Собиратель</button>
+      </div>
+      <div class="context-body" id="contextBody"></div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- DEMO HOME SCREEN (GENESIS — FINAL DEMO) -->
+<section class="demo-home hidden" id="demoHome" aria-label="Главный экран демонстрации Генезис юриста"></section>
+
+<!-- RETURN TO TOUR BANNER (when user exits to workspace during an active tour) -->
+<div class="tour-return-banner hidden" id="tourReturnBanner">
+  <span class="tour-return-dot"></span>
+  <span id="tourReturnLabel">Экскурсия приостановлена</span>
+  <button class="btn btn-xs btn-accent" id="btnTourReturn">Вернуться к экскурсии</button>
+  <button class="btn btn-xs btn-ghost" id="btnTourReturnDismiss" title="Завершить экскурсию" aria-label="Завершить экскурсию">×</button>
+</div>
+
+<!-- FLOATING COLLECTOR CHAT -->
+<button class="collector-fab" id="collectorFab" data-tour="collector-fab" title="Открыть диалог с Собирателем">
+  <span class="collector-state-dot questions" id="collectorStateDot"></span>
+  <span id="collectorFabLabel">Собиратель</span>
+</button>
+
+<div class="collector-drawer hidden" id="collectorDrawer" data-tour="collector-drawer">
+  <div class="collector-head">
+    <div style="display:flex;align-items:center;gap:7px;">
+      <span class="collector-state-dot questions" id="collectorDrawerDot"></span>
+      <div>
+        <div style="font-size:13px;font-weight:600;line-height:1.2;">Собиратель</div>
+        <div style="font-size:11px;color:var(--text-secondary);" id="collectorStatusText">Есть вопросы юристу · Режим чтения</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <button class="btn btn-xs" id="btnCollectorPause" title="Приостановить или возобновить наблюдение">Пауза</button>
+      <button class="btn btn-xs" id="btnCollectorCabinet" title="Открыть внутренний кабинет Собирателя">Кабинет</button>
+      <button class="btn btn-xs btn-ghost" id="btnCollectorResize" title="Увеличить или уменьшить окно">⤢</button>
+      <button class="btn btn-xs btn-ghost" id="btnCollectorClose" title="Свернуть">×</button>
+    </div>
+  </div>
+  <div style="padding:6px 10px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
+    <span class="muted">Уровень участия:</span>
+    <select class="select" id="collectorLevelSelect" style="width:auto;padding:2px 6px;font-size:11.5px;">
+      <option value="silent">Тихая фиксация</option>
+      <option value="queue" selected>Вопросы в очереди</option>
+      <option value="immediate">Предлагать обсуждение сразу</option>
+    </select>
+  </div>
+  <div class="collector-messages" id="collectorMessages"></div>
+  <div class="collector-input-row">
+    <button class="btn btn-sm" id="btnCollectorVoice" title="Подставить типовой исследовательский вопрос">Вопрос</button>
+    <input type="text" class="input" id="collectorInput" placeholder="Обсудить позицию, противоречие или источник…" />
+    <button class="btn btn-sm btn-accent" id="btnCollectorSend">Отправить</button>
+  </div>
+</div>
+
+<!-- MODAL: COMMAND PALETTE / QUICK TOOL / SETTINGS / NOTIFICATIONS -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-head">
+      <span id="modalTitle">Поиск и переходы</span>
+      <button class="btn btn-xs btn-ghost" id="btnModalClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- SPOTLIGHT DEMO GUIDE OVERLAY -->
+<div class="tour-dimmer hidden" id="tourDimmer"></div>
+<div class="tour-ring hidden" id="tourRing"></div>
+<div class="tour-card hidden" id="tourCard">
+  <div class="tour-progress"><div class="tour-progress-bar" id="tourProgressBar" style="width:0%"></div></div>
+  <div class="tour-card-head">
+    <span id="tourScenarioLabel">Краткая экскурсия</span>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <select class="select" id="tourScenarioSelect" style="width:170px;padding:1px 5px;font-size:11px;"></select>
+      <button class="btn btn-xs btn-ghost" id="btnTourClose" title="Завершить экскурсию" aria-label="Завершить">×</button>
+    </div>
+  </div>
+  <div class="tour-card-body">
+    <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;" id="tourStepMeta">Шаг 1 из 10</div>
+    <div style="font-weight:600;margin-bottom:5px;" id="tourStepTitle">Заголовок шага</div>
+    <div id="tourStepText" style="color:var(--text);">Описание шага</div>
+    <div style="margin-top:8px;"><span class="sim-pill warn">Синтетические демонстрационные данные</span></div>
+  </div>
+  <div class="tour-card-foot">
+    <div style="display:flex;gap:4px;">
+      <button class="btn btn-xs" id="btnTourPrev">← Назад</button>
+      <button class="btn btn-xs btn-accent" id="btnTourNext">Далее →</button>
+    </div>
+    <div style="display:flex;gap:4px;align-items:center;">
+      <button class="btn btn-xs" id="btnTourAuto">Автопоказ</button>
+      <button class="btn btn-xs btn-ghost" id="btnTourRestart">Сначала</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="/static/app.js?v=7"></script>
+<script src="/static/workplace_v2.js?v=2"></script>
+<script src="/static/intellectual_v3.js?v=2"></script>
+<script src="/static/collector_v4.js?v=2"></script>
+<script src="/static/profile_v5.js?v=2"></script>
+<script src="/static/output_v6.js?v=2"></script>
+<script src="/static/demo_engine_v7.js?v=3"></script>
+</body>
+</html>
